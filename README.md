@@ -86,7 +86,7 @@ plane of `H`, `TI`; `pkDeg i` counts the planes `tiP j · x = r2` through `pkP i
 Not formalised, with the reason: the stages of the Spheres of Dharma (§1) are another paper's construction (only its
 truncated icosahedron `TI` enters here); the catalogue search of §5 is a report of sources, not a mathematical statement;
 "combinatorially k6tI" is proved through the face incidences (`face_apices`, `pyramids`), since Mathlib has no
-combinatorial polyhedra or Conway operators to state an isomorphism. Face shapes are checked on the listed cyclic order of each face's corners, and angles through exact
+combinatorial polyhedra or Conway operators to state an isomorphism; §4's details of the compound (the Ogdoecontahedron's 90 sphere corners are the truncated icosahedron's edge midpoints; which corners lie outside the other solid) are proved in DICTO's Lean entry for paper #34a, The DICTO Hecatogdoecontahedron, not here; 'the Ogdoecontahedron is the pentakis dodecahedron with its 20 three-fold corners cut off at the hexagon planes' (§4) and 'jtI is the hull of the truncated icosahedron and the whole pentakis dodecahedron' (§3) are not formalised (jtI is fixed exact data). Face shapes are checked on the listed cyclic order of each face's corners, and angles through exact
 cosines (law of cosines) rather than through a Mathlib angle. These limits are stated in
 `formalization.yaml` (`status`, `fidelity`) and in `CLAIMS.md`.
 

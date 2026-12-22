@@ -24,4 +24,4 @@ Format: claim :: kind :: checked theorems :: why the statements establish the cl
 The stages of the Spheres of Dharma and Capturing the In-betweens (§1): another paper's construction, of which only the
 truncated icosahedron enters here. The catalogue search (§5): a report of sources checked, not a mathematical claim.
 An isomorphism with k6tI as a combinatorial polyhedron: Mathlib has no combinatorial polyhedra or Conway operators; the
-face incidences that make it are proved.
+face incidences that make it are proved. §4's details of the compound (the Ogdoecontahedron's 90 sphere corners are the truncated icosahedron's edge midpoints; which corners lie outside the other solid) are proved in DICTO's Lean entry for paper #34a, The DICTO Hecatogdoecontahedron, not here; 'the Ogdoecontahedron is the pentakis dodecahedron with its 20 three-fold corners cut off at the hexagon planes' (§4) and 'jtI is the hull of the truncated icosahedron and the whole pentakis dodecahedron' (§3) are not formalised (jtI is fixed exact data).

@@ -71,7 +71,14 @@ sources:
       Ogdoecontahedron and Hecatogdoecontahedron are DICTO's. Not
       formalised: the stages of the Spheres of Dharma, the catalogue
       search, and k6tI as a combinatorial polyhedron (the incidences are
-      proved).
+      proved); §4's details of the compound (the Ogdoecontahedron's 90 sphere
+      corners are the truncated icosahedron's edge midpoints; which
+      corners lie outside the other solid) are proved in DICTO's Lean
+      entry for paper #34a, The DICTO Hecatogdoecontahedron, not here;
+      'the Ogdoecontahedron is the pentakis dodecahedron with its 20
+      three-fold corners cut off at the hexagon planes' (§4) and 'jtI is
+      the hull of the truncated icosahedron and the whole pentakis
+      dodecahedron' (§3) are not formalised (jtI is fixed exact data).
     license: "CC-BY-SA-4.0"
     author_endorsement: "participated"
   - title: "Spheres of Dharma"
@@ -109,7 +116,12 @@ sources:
     note: "Cited only. The joined truncated icosahedron, the compound and the rectified truncated icosahedron are known; the paper claims H (102 faces) and its name."
     author_endorsement: "n/a"
 
-related_formalizations: []
+related_formalizations:
+  - id: "https://github.com/DICTOR-Master/dehn-canon-lean"
+    relationship: "other"
+    note: >-
+      DICTO's entry PALOMAR-2026-11-20-000003, the source of the DehnCanon
+      library used here for the exact volume (volume_paper).
 
 status:
   scope: >-
@@ -133,7 +145,14 @@ status:
     Not formalised: the stages of the Spheres of Dharma (another paper's
     construction); the catalogue search of Section 5 (a report of sources);
     k6tI as a combinatorial polyhedron (Mathlib has no combinatorial
-    polyhedra or Conway operators; the incidences are proved).
+    polyhedra or Conway operators; the incidences are proved); §4's details of the compound (the Ogdoecontahedron's 90 sphere
+    corners are the truncated icosahedron's edge midpoints; which
+    corners lie outside the other solid) are proved in DICTO's Lean
+    entry for paper #34a, The DICTO Hecatogdoecontahedron, not here;
+    'the Ogdoecontahedron is the pentakis dodecahedron with its 20
+    three-fold corners cut off at the hexagon planes' (§4) and 'jtI is
+    the hull of the truncated icosahedron and the whole pentakis
+    dodecahedron' (§3) are not formalised (jtI is fixed exact data).
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -156,8 +175,8 @@ automation:
         spend_usd: "subscription-based"
         hardware: "local Linux machine"
       prompting_notes: >-
-        DICTO wrote paper #28 with Claude and asked for its exact results in
-        Lean, then for a Palomar entry.
+        DICTO wrote paper #28 with Claude and proposed its exact results in
+        Lean, then a Palomar entry.
   spend_usd: "subscription-based"
   notes: >-
     DICTO posed the formalization and directed the work; every definition,
@@ -193,8 +212,8 @@ fidelity:
     of its 20 hexagon planes, at the plane's pole. (3) "The canonical pentakis
     dodecahedron" is the polar of TI in its midsphere (pk_polar); its
     five-fold and three-fold vertices are the corners on 5 and on 6 of its
-    face planes (pkDeg). (4) "Touches the sphere" is stated as in record
-    009: the face plane meets the sphere only at its pole, which lies on
+    face planes (pkDeg). (4) "Touches the sphere" is stated as in
+    Grp7/Rec009b.lean: the face plane meets the sphere only at its pole, which lies on
     the face, and the ball lies on H's side. (5) Edge angles are given by
     the exact cos^2 of the angle between the two face normals (the dihedral
     angle is its supplement); the degree values are the paper's decimals.
@@ -299,6 +318,11 @@ alignment:
       module: "none"
       status: "not formalized"
       note: "A report of sources, and another paper's construction."
+    - source: "#28, Section 4 (the Ogdoecontahedron's 90 sphere corners are TI's edge midpoints; which corners lie outside the other solid; O is the pentakis dodecahedron with its 20 three-fold corners cut off at the hexagon planes) and Section 3 (jtI is the hull of TI and the whole pentakis dodecahedron)"
+      lean: "none"
+      module: "none"
+      status: "not formalized"
+      note: "The details of the compound are proved in DICTO's Lean entry for paper #34a, The DICTO Hecatogdoecontahedron, not here; the two constructions are not formalised (jtI is fixed exact data)."
 
 acknowledgements: >-
   Mathlib and the Lean FRO toolchain; the Palomar template. Wikipedia,
