@@ -1,0 +1,293 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# formalization.yaml v0.4
+version: "v0.4"
+
+project:
+  name: "The DICTO Truncated-Icosahedral Hecatodihedron: 102 faces, the Shield apices on the canonical pentakis dodecahedron"
+  description: >-
+    DICTO's paper "The DICTO Truncated-Icosahedral Hecatodihedron" (paper
+    #28) describes a convex solid H of 102 faces, 80 corners and 180 edges:
+    the truncated icosahedron TI with a low hexagonal pyramid (a Shield) on
+    each hexagon, flattened so that neighbouring triangles merge into
+    rhombi. This entry proves in Lean, for exact solids in Q(sqrt 5): H is
+    convex with 12 regular pentagons, 30 rhombi and 60 isosceles
+    triangles, 180 edges and only two dihedral angles (exact cosines), and
+    volume (189 sqrt 5 - 365)/4; its 90 rhombi and triangles touch TI's
+    midsphere while the pentagons lie closer, so it has no insphere; the
+    polar of TI in its midsphere, the canonical pentakis dodecahedron, is
+    the hull of the 32 poles of TI's face planes, with 12 five-fold and 20
+    three-fold corners; the 20 Shield apices are exactly its three-fold
+    corners, so H is the hull of TI and these 20 points; H is the joined
+    truncated icosahedron jtI cut by TI's 12 pentagon planes, which cut off
+    the pentakis dodecahedron's five-fold corners; and with its polar, the
+    DICTO Ogdoecontahedron, H forms a self-dual compound whose core is the
+    rectified truncated icosahedron and whose hull is jtI. Solids are the
+    solution sets of exact face inequalities in Z[phi] or convex hulls of
+    exact corners, checked by the kernel (decide +kernel); the geometric
+    statements are about points of real space.
+  authors:
+    - name: "DICTO"
+      orcid: "0009-0001-2620-2036"
+      github: "DICTOR-Master"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "DICTO"
+      orcid: "0009-0001-2620-2036"
+      github: "DICTOR-Master"
+
+classification:
+  arxiv: ["math.MG"]
+  msc2020: ["52B10", "52B15", "03B35"]
+
+sources:
+  - title: "The DICTO Truncated-Icosahedral Hecatodihedron"
+    authors:
+      - name: "DICTO"
+        orcid: "0009-0001-2620-2036"
+        github: "DICTOR-Master"
+    id: "doi:10.5281/zenodo.23483485"
+    type: "paper"
+    location: "Zenodo, paper #28, version 3 (20 October 2026; concept DOI 10.5281/zenodo.23360857); Abstract, Section 2 with its table, Section 3, Section 4"
+    relationship: "formalizes"
+    note: >-
+      Section 2: h_two, face_counts, face_shapes, sR_ne_sP, sides_unit
+      (102 faces, 80 corners, 12 regular pentagons, 30 rhombi, 60 isosceles
+      triangles, the sides), edge_count, dihedral (180 edges, two edge
+      angles), face_dist, no_insphere, midsphere_touch, midsphere_cuts (90
+      faces on the midsphere, pentagons at 1.4384, no insphere),
+      volume_paper (the table's volume). Section 3: pk_poles, pk_polar,
+      pk_polar_ti, pk_deg_eq, pk_degrees (the canonical pentakis
+      dodecahedron and its 12 + 20 corners), shield_apices, apex_count,
+      h_corners, h_hull (the 20 Shield apices are its three-fold corners; H
+      is the hull of TI and them), pent_ok, h_planes, jti_two, ti_two,
+      pk5_cut (H is jtI cut at the 12 pentagon planes). Section 2 also:
+      corner_radii, radii_unit, apex_dp, apex_edges, apex_edge_unit,
+      rhombus_diags, rhombus_cos, shield_height (corner distances, the
+      apices' dodecahedron, rhombus angles, the Shield height); Section 5:
+      face_apices, pyramids (k6tI). Section 4: polar_h, polar_o, core_real,
+      hull_real (the self-dual compound with the DICTO Ogdoecontahedron, its
+      core and hull). The solid, its finding as a
+      stage of the Spheres of Dharma, the Shields, the name and the DICTO
+      Ogdoecontahedron and Hecatogdoecontahedron are DICTO's. Not
+      formalised: the stages of the Spheres of Dharma, the catalogue
+      search, and k6tI as a combinatorial polyhedron (the incidences are
+      proved).
+    license: "CC-BY-SA-4.0"
+    author_endorsement: "participated"
+  - title: "Spheres of Dharma"
+    authors:
+      - name: "DICTO"
+        orcid: "0009-0001-2620-2036"
+        github: "DICTOR-Master"
+    id: "doi:10.5281/zenodo.23310833"
+    type: "paper"
+    location: "Zenodo, paper #23"
+    relationship: "background"
+    note: "The cycle of nested icosahedral shells whose seventh stage is H; its truncated icosahedron of edge 1/phi is TI here."
+    author_endorsement: "participated"
+  - title: "The DICTO Ogdoecontahedron"
+    authors:
+      - name: "DICTO"
+        orcid: "0009-0001-2620-2036"
+        github: "DICTOR-Master"
+    id: "doi:10.5281/zenodo.23404688"
+    type: "paper"
+    location: "Zenodo"
+    relationship: "background"
+    note: "H's polar in the midsphere (polar_h, polar_o)."
+    author_endorsement: "participated"
+  - title: "Rhombic enneacontahedron (Conway jtI); Truncated Icosahedron-Pentakis Dodecahedron Compound; Rectified truncated icosahedron"
+    authors:
+      - "Wikipedia contributors"
+      - "E. W. Weisstein (MathWorld)"
+      - "D. McCooey (Visual Polyhedra)"
+      - "C. S. Kaplan"
+    id: "https://en.wikipedia.org/wiki/Rhombic_enneacontahedron"
+    type: "other"
+    location: "as listed in the paper, Section 5, references 11-13 and 8"
+    relationship: "background"
+    note: "Cited only. The joined truncated icosahedron, the compound and the rectified truncated icosahedron are known; the paper claims H (102 faces) and its name."
+    author_endorsement: "n/a"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Formalised (Challenge, 43 theorems): h_two, ti_two, jti_two (two
+    descriptions of H, TI, jtI); face_counts, face_shapes, sR_ne_sP,
+    sides_unit, edge_count, dihedral, volume_paper (faces, sides, edges,
+    edge angles, volume); face_dist, no_insphere, midsphere_touch,
+    midsphere_cuts (face distances, the midsphere touch, no insphere);
+    pk_poles, pk_polar, pk_polar_ti, pk_deg_eq, pk_degrees (the canonical
+    pentakis dodecahedron); shield_apices, apex_count, h_corners, h_hull
+    (the Shield apices); pent_ok, h_planes, pk5_cut (H as jtI cut at the
+    pentagon planes); polar_h, polar_o, core_real, hull_real (the
+    self-dual compound, its core and hull); corner_radii, radii_unit,
+    apex_idx, apex_dp, apex_edges, apex_edge_unit (the corner distances
+    and the apices' regular dodecahedron of edge 3/phi^2); rhombus_diags,
+    rhombus_cos (the rhombus angles); face_apices, pyramids (the k6tI
+    incidences); hhE_ok, hhE_inj, shield_height (the one Shield height).
+    Not formalised: the stages of the Spheres of Dharma (another paper's
+    construction); the catalogue search of Section 5 (a report of sources);
+    k6tI as a combinatorial polyhedron (Mathlib has no combinatorial
+    polyhedra or Conway operators; the incidences are proved); Euler's
+    formula (arithmetic on the proved counts).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus (Anthropic)"]
+      framework: "Claude Code (Opus)"
+      tool_setup: >-
+        A Claude Code agent wrote the definitions, the statements and the
+        proofs in DICTO's library (the exact station data and certificates
+        from the progenitors study's exact code; the pentakis dodecahedron's
+        hull certificate with the golden cycle's generator), the generator
+        of the Challenge from the Lean sources (scripts/mk_challenge.py),
+        and ran the Lake builds and the comparator against Mathlib
+        v4.35.0-rc2 on a Linux compute machine.
+      cost:
+        wall_time: "library stations and volume 10-11 December 2026; record 016 faces, edges and distances 20 December 2026; record 009 compound and the Shield apices, pentakis dodecahedron, plane identification, volume restatement, radii, apex dodecahedron, rhombus angles, k6tI incidences, Shield height and entry packaging 22 December 2026"
+        spend_usd: "subscription-based"
+        hardware: "local Linux machine"
+      prompting_notes: >-
+        DICTO wrote paper #28 with Claude and asked for its exact results in
+        Lean, then for a Palomar entry.
+  spend_usd: "subscription-based"
+  notes: >-
+    DICTO posed the formalization and directed the work; every definition,
+    statement and proof was written by the agent. The build was checked by a
+    full recompilation and #print axioms (only propext, Classical.choice and
+    Quot.sound, or a subset, for all 43 theorems), and 46 altered statements
+    were each rejected: each of the 43 compared statements altered (another
+    solid, 61 triangles, a hexagonal face, equilateral triangles, a wrong
+    side, 181 edges, 121 edges of one angle, the pentagons at distance 3/2,
+    an insphere, a wrong volume, the poles and the polar in a sphere one
+    unit larger, one plane more at every pole, 13 five-fold corners, all
+    corners as apices, 19 apices, H without the apices, the hexagons as the
+    cut planes, 11 cut planes, the three-fold corners cut off, the touch at
+    a pentagon, a triangle plane cutting the ball, H and O self-polar, the
+    core as TI, the hull as H, the apices at TI's radius, a wrong radius,
+    apex scale or edge, 31 apex edges, square rhombi, a wrong cosine, two
+    apices on a triangle, apices as poles of pentagons, a TI corner as an
+    apex, two rhombi with the same apices, coplanarity at s = 2) and three exact checks with one number
+    changed (a pole one unit off, a five-fold corner among H's corners, a
+    five-fold corner on H's side of its pentagon plane). No independent
+    human line-by-line audit of the Lean code has been made.
+
+fidelity:
+  divergences: >-
+    (1) The solids are given by exact coordinates in Z[phi], in the golden
+    cycle's frame (the paper's coordinates times 228): the midsphere of
+    radius 3/2 is |x|^2 = r2 = 342^2 here; the volume and the sides are
+    converted to the paper's units (volume_paper, sides_unit). (2) H, TI,
+    jtI and the rectified truncated icosahedron are fixed exact data; that
+    H is the named solid is shown by its faces, edges and angles, and its
+    construction is stated through its corners (TI's 60 and the 20 apices,
+    h_corners) rather than by raising pyramids. (3) "The canonical pentakis
+    dodecahedron" is the polar of TI in its midsphere (pk_polar); its
+    five-fold and three-fold vertices are the corners on 5 and on 6 of its
+    face planes (pkDeg). (4) "Touches the sphere" is stated as in record
+    009: the face plane meets the sphere only at its pole, which lies on
+    the face, and the ball lies on H's side. (5) Edge angles are given by
+    the exact cos^2 of the angle between the two face normals (the dihedral
+    angle is its supplement); the degree values are the paper's decimals.
+    (6) Face shapes are checked on the listed cyclic corner order of each
+    face (VolH.fL), which face_shapes and nOn tie to all corners on the
+    plane. (7) Rhombus angles are given by exact cosines through the law
+    of cosines; coplanarity of four points by the vanishing triple product
+    (trip). (8) The Shield height is stated by moving the apices along
+    their axes through the centre by a common factor s.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    The Challenge is generated mechanically from the Lean sources
+    (scripts/mk_challenge.py), so every definition and statement is the
+    sources' own text (the namespaces DictoHeptahedraProof, DictoNesting,
+    Grp7, Grp7.Rec009, Grp7.Rec009b, Grp7.Rec016, Grp7.Rec016b,
+    Grp7.Rec016c and Grp7.Rec016v become TIHecatodihedron; the coordinate lists are
+    re-wrapped onto fewer lines, line breaks only); the Solution is the
+    Challenge word for word with each proof applying the library theorem.
+    The exact data and certificates were generated by exact code and are
+    rechecked in full in Lean. The comparator was run locally with Lean's
+    kernel, NanoDa and con-ron.
+
+alignment:
+  namespace: "TIHecatodihedron"
+  statements:
+    - source: "#28, Abstract and Section 2 (convex; 102 faces, 80 corners; 12 regular pentagons, 30 rhombi, 60 isosceles triangles)"
+      lean: "TIHecatodihedron.face_shapes"
+      module: "Challenge"
+      status: "proved"
+      note: "With h_two, face_counts, sR_ne_sP and sides_unit."
+    - source: "#28, Abstract and Section 2 (180 edges, only two edge angles 159.45 and 163.53 degrees)"
+      lean: "TIHecatodihedron.dihedral"
+      module: "Challenge"
+      status: "proved"
+      note: "With edge_count. Exact cos^2 of the normal angles."
+    - source: "#28, Section 2 table (volume 14.4042)"
+      lean: "TIHecatodihedron.volume_paper"
+      module: "Challenge"
+      status: "proved"
+      note: "Exactly (189 sqrt 5 - 365)/4."
+    - source: "#28, Abstract and Sections 2-3 (90 faces touch the midsphere at 1.5; pentagons at 1.4384; no insphere)"
+      lean: "TIHecatodihedron.no_insphere"
+      module: "Challenge"
+      status: "proved"
+      note: "With face_dist, midsphere_touch and midsphere_cuts."
+    - source: "#28, Section 3 (the canonical pentakis dodecahedron, TI's polar in its midsphere, with 12 five-fold and 20 three-fold vertices)"
+      lean: "TIHecatodihedron.pk_polar"
+      module: "Challenge"
+      status: "proved"
+      note: "With pk_poles, pk_polar_ti, pk_deg_eq and pk_degrees."
+    - source: "#28, Abstract and Section 3 (the 20 Shield apices are the canonical pentakis dodecahedron's 20 three-fold vertices)"
+      lean: "TIHecatodihedron.shield_apices"
+      module: "Challenge"
+      status: "proved"
+      note: "With apex_count; h_corners and h_hull: H is the convex hull of TI and these 20 points."
+    - source: "#28, Abstract and Section 3 (face planes: jtI's 90 and TI's 12 pentagon planes; H is jtI with its 12 five-fold corners cut off)"
+      lean: "TIHecatodihedron.h_planes"
+      module: "Challenge"
+      status: "proved"
+      note: "With pent_ok, jti_two and pk5_cut."
+    - source: "#28, Abstract and Section 4 (the polar is the DICTO Ogdoecontahedron; self-dual compound; core rTI, hull jtI)"
+      lean: "TIHecatodihedron.polar_h"
+      module: "Challenge"
+      status: "proved"
+      note: "With polar_o, core_real and hull_real."
+    - source: "#28, Section 2 (corner distances 1.5315 and 1.6057; the apices form a regular dodecahedron of edge 3/phi^2)"
+      lean: "TIHecatodihedron.apex_dp"
+      module: "Challenge"
+      status: "proved"
+      note: "With corner_radii, radii_unit, apex_idx, apex_edges and apex_edge_unit."
+    - source: "#28, Section 2 table (rhombus angles 56.68 and 123.32 degrees)"
+      lean: "TIHecatodihedron.rhombus_cos"
+      module: "Challenge"
+      status: "proved"
+      note: "With rhombus_diags; exact cosines by the law of cosines."
+    - source: "#28, Section 2 (one height at which neighbouring Shield triangles lie in one plane)"
+      lean: "TIHecatodihedron.shield_height"
+      module: "Challenge"
+      status: "proved"
+      note: "With hhE_ok and hhE_inj."
+    - source: "#28, Abstract and Section 5 (combinatorially k6tI with 30 pairs of coplanar triangles merged)"
+      lean: "TIHecatodihedron.pyramids"
+      module: "Challenge"
+      status: "proved"
+      note: "With face_apices: the face incidences; Mathlib has no combinatorial polyhedra to state the isomorphism."
+    - source: "#28, Section 5 (catalogue search) and Section 1 (stages of the Spheres of Dharma)"
+      lean: "none"
+      module: "none"
+      status: "not formalized"
+      note: "A report of sources, and another paper's construction."
+
+acknowledgements: >-
+  Mathlib and the Lean FRO toolchain; the Palomar template. Wikipedia,
+  MathWorld, D. McCooey and C. S. Kaplan for the known solids the paper
+  cites.
