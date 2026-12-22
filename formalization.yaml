@@ -113,7 +113,7 @@ related_formalizations: []
 
 status:
   scope: >-
-    Formalised (Challenge, 43 theorems): h_two, ti_two, jti_two (two
+    Formalised (Challenge, 46 theorems): h_two, ti_two, jti_two (two
     descriptions of H, TI, jtI); face_counts, face_shapes, sR_ne_sP,
     sides_unit, edge_count, dihedral, volume_paper (faces, sides, edges,
     edge angles, volume); face_dist, no_insphere, midsphere_touch,
@@ -126,12 +126,14 @@ status:
     apex_idx, apex_dp, apex_edges, apex_edge_unit (the corner distances
     and the apices' regular dodecahedron of edge 3/phi^2); rhombus_diags,
     rhombus_cos (the rhombus angles); face_apices, pyramids (the k6tI
-    incidences); hhE_ok, hhE_inj, shield_height (the one Shield height).
+    incidences); hhE_ok, hhE_inj, shield_height (the one Shield height); euler
+    (Euler's formula 80 - 180 + 102 = 2 on the exact data); radii_decimals
+    (the paper's decimals 1.5315 and 1.6057); shield_construction (H is TI
+    with a Shield pyramid raised on each hexagon).
     Not formalised: the stages of the Spheres of Dharma (another paper's
     construction); the catalogue search of Section 5 (a report of sources);
     k6tI as a combinatorial polyhedron (Mathlib has no combinatorial
-    polyhedra or Conway operators; the incidences are proved); Euler's
-    formula (arithmetic on the proved counts).
+    polyhedra or Conway operators; the incidences are proved).
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -161,11 +163,11 @@ automation:
     DICTO posed the formalization and directed the work; every definition,
     statement and proof was written by the agent. The build was checked by a
     full recompilation and #print axioms (only propext, Classical.choice and
-    Quot.sound, or a subset, for all 43 theorems), and 46 altered statements
-    were each rejected: each of the 43 compared statements altered (another
+    Quot.sound, or a subset, for all 46 theorems), and 49 altered statements
+    were each rejected: each of the 46 compared statements altered (another
     solid, 61 triangles, a hexagonal face, equilateral triangles, a wrong
     side, 181 edges, 121 edges of one angle, the pentagons at distance 3/2,
-    an insphere, a wrong volume, the poles and the polar in a sphere one
+    an insphere, a wrong volume, an Euler sum of 3, a corner distance read as 1.5316, pyramids on the pentagons, the poles and the polar in a sphere one
     unit larger, one plane more at every pole, 13 five-fold corners, all
     corners as apices, 19 apices, H without the apices, the hexagons as the
     cut planes, 11 cut planes, the three-fold corners cut off, the touch at
@@ -187,7 +189,8 @@ fidelity:
     jtI and the rectified truncated icosahedron are fixed exact data; that
     H is the named solid is shown by its faces, edges and angles, and its
     construction is stated through its corners (TI's 60 and the 20 apices,
-    h_corners) rather than by raising pyramids. (3) "The canonical pentakis
+    h_corners) and, in shield_construction, as TI with one apex beyond each
+    of its 20 hexagon planes, at the plane's pole. (3) "The canonical pentakis
     dodecahedron" is the polar of TI in its midsphere (pk_polar); its
     five-fold and three-fold vertices are the corners on 5 and on 6 of its
     face planes (pkDeg). (4) "Touches the sphere" is stated as in record
@@ -265,7 +268,17 @@ alignment:
       lean: "TIHecatodihedron.apex_dp"
       module: "Challenge"
       status: "proved"
-      note: "With corner_radii, radii_unit, apex_idx, apex_edges and apex_edge_unit."
+      note: "With corner_radii, radii_unit, radii_decimals, apex_idx, apex_edges and apex_edge_unit."
+    - source: "#28, Section 2 (H is the truncated icosahedron with a Shield pyramid raised on each hexagon)"
+      lean: "TIHecatodihedron.shield_construction"
+      module: "Challenge"
+      status: "proved"
+      note: "With h_corners and h_hull."
+    - source: "#28, Section 2 (80 corners, 180 edges, 102 faces)"
+      lean: "TIHecatodihedron.euler"
+      module: "Challenge"
+      status: "proved"
+      note: "Euler's formula on the exact data."
     - source: "#28, Section 2 table (rhombus angles 56.68 and 123.32 degrees)"
       lean: "TIHecatodihedron.rhombus_cos"
       module: "Challenge"

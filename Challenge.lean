@@ -605,7 +605,7 @@ theorem edge_count : edges.length = 180 ∧ ∀ e ∈ edges, (common e.1 e.2).le
 
 -- from Rec016.lean
 /-- **Two dihedral angles**: at every edge the two face normals make an acute angle with cos² `(17 + 9φ)/36` (120
-edges; dihedral ≈ 159.45°) or `(43 − φ)/45` (60 edges; ≈ 163.53°). -/
+edges; dihedral ≈ 159.45°) or `(43 − φ)/45` (60 edges; ≈ 163.53°). Each edge is checked by its own lemma `dE…`; chunks of ten edges assemble them. -/
 theorem dihedral : (∀ e ∈ edges, cosB e (17, 9) 36 = true ∨ cosB e (43, -1) 45 = true) ∧
     (edges.filter fun e => cosB e (17, 9) 36).length = 120 ∧ (edges.filter fun e => cosB e (43, -1) 45).length = 60 := by
   sorry
@@ -772,6 +772,29 @@ Shields moved along their axes to `s u`, `s v` (`s > 0`), the two triangles `a b
 theorem shield_height : ∀ k, ∀ s : ℝ, 0 < s →
     (trip (evV (hP (hhE k).2.1) - evV (hP (hhE k).1)) (s • evV (hP (hhE k).2.2.1) - evV (hP (hhE k).1))
       (s • evV (hP (hhE k).2.2.2) - evV (hP (hhE k).1)) = 0 ↔ s = 1) := by
+  sorry
+
+-- from Rec016c.lean
+/-- **Euler's formula** for the solid: its 80 distinct corners, 180 edges and 102 distinct face planes give
+`V − E + F = 2`. -/
+theorem euler : ((List.ofFn hP).dedup.length : ℤ) - edges.length + ((List.ofFn fun i => (hA i, hB i)).dedup.length : ℤ) = 2 := by
+  sorry
+
+-- from Rec016c.lean
+/-- **The paper's decimals**: the corner distances `√(11/4 − φ/4)` and `√(27/2 − 27φ/4)` round to 1.5315 and 1.6057. -/
+theorem radii_decimals : (1.53145 : ℝ) < Real.sqrt (11 / 4 - gold / 4) ∧ Real.sqrt (11 / 4 - gold / 4) < 1.53155 ∧
+    (1.60565 : ℝ) < Real.sqrt (27 / 2 - 27 * gold / 4) ∧ Real.sqrt (27 / 2 - 27 * gold / 4) < 1.60575 := by
+  sorry
+
+-- from Rec016c.lean
+/-- **`H` is `TI` with a Shield pyramid raised on each hexagon**: on each of `TI`'s 20 hexagon planes the pole `pkP h`
+is a corner of `H` that is not a corner of `TI` and lies beyond that plane; every corner of `H` that is not a corner of
+`TI` is such a pole; and `H` is the hull of `TI`'s corners and these 20 apices. -/
+theorem shield_construction :
+    (∀ h, tiOn h = 6 → (∃ j, hP j = pkP h ∧ ∀ k, tiP k ≠ hP j) ∧
+      zpPos (zpSub (zvDot (tiA h) (pkP h)) (tiB h)) = true) ∧
+    (∀ j, (∀ k, tiP k ≠ hP j) → ∃ h, tiOn h = 6 ∧ pkP h = hP j) ∧
+    cornerSolid hP = convexHull ℝ (evV '' (Set.range tiP ∪ apices)) := by
   sorry
 
 -- from Rec009b.lean

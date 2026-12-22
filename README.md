@@ -49,16 +49,19 @@ plane of `H`, `TI`; `pkDeg i` counts the planes `tiP j · x = r2` through `pkP i
 | `shield_apices` | the corners of `H` that are not corners of `TI` are exactly the three-fold corners of the canonical pentakis dodecahedron |
 | `apex_count` | there are 20 of them |
 | `h_corners`, `h_hull` | `H`'s corners are `TI`'s 60 and the 20 apices; `H` is their convex hull |
+| `shield_construction` | `H` is `TI` with a Shield pyramid raised on each hexagon: on each of the 20 hexagon planes its pole is a corner of `H` beyond the plane, every apex is such a pole, and `H` is the hull of `TI` and the 20 apices |
 | `pent_ok` | the listed planes are exactly `TI`'s five-cornered face planes |
 | `h_planes` | `H = jtI ∩` (the 12 pentagon half-spaces) |
 | `pk5_cut` | each five-fold corner of the pentakis dodecahedron lies outside `H` |
 | `polar_h`, `polar_o` | the polar of `H` in the midsphere is `O`, and the polar of `O` is `H` |
 | `core_real`, `hull_real` | `H ∩ O` is the rectified truncated icosahedron; the convex hull of `H ∪ O` is `jtI` |
 | `corner_radii`, `radii_unit` | `TI`'s 60 corners at squared distance `11/4 − φ/4` (≈ 1.5315²), the 20 apices at `27/2 − 27φ/4` (≈ 1.6057²) |
+| `radii_decimals` | the two distances round to the paper's 1.5315 and 1.6057 (bounds `± 0.00005`) |
 | `apex_idx`, `apex_dp` | the apices (`apexIdx`) are `(9 − 9φ/2)` times the corners `dpP` of the golden cycle's regular dodecahedron `D′` |
 | `apex_edges`, `apex_edge_unit` | nearest apices are `3/φ²` apart (≈ 1.14590): 30 pairs, three at each apex, all other pairs farther |
 | `rhombus_diags`, `rhombus_cos` | each rhombus has diagonals² `sP` and `eA`; by the law of cosines its angles have cosines `±(89 − 18φ)/109` (≈ 56.68°, 123.32°) |
 | `face_apices`, `pyramids` | no apex on a pentagon, two opposite apices on a rhombus, one on a triangle; each apex is the pole of a hexagon of `TI` holding the face's other corners: split along the short diagonals, the faces are those of Conway's k6tI (60 + 60 triangles, 12 pentagons) |
+| `euler` | Euler's formula: the 80 distinct corners, 180 edges and 102 distinct face planes give `V − E + F = 2` |
 | `hhE_ok`, `hhE_inj`, `shield_height` | for each rhombus, read as a hexagon–hexagon edge `a b` of `TI` with the apices `u v` across it, the triangles `a b (s u)` and `a b (s v)` (apices moved along their axes, `s > 0`) are coplanar exactly when `s = 1`: the one Shield height |
 
 ## Correspondence with the paper
@@ -71,18 +74,19 @@ plane of `H`, `TI`; `pkDeg i` counts the planes `tiP j · x = r2` through `pkP i
 | Abstract, §§2–3: 90 faces touch the midsphere at 1.5, the pentagons at 1.4384, no insphere | `face_dist`, `no_insphere`, `midsphere_touch`, `midsphere_cuts` |
 | §3: the canonical pentakis dodecahedron, the truncated icosahedron's polar in its midsphere | `pk_poles`, `pk_polar`, `pk_polar_ti`, `pk_deg_eq`, `pk_degrees` |
 | Abstract, §3: "The 20 Shield apices are the pentakis dodecahedron's 20 three-fold vertices"; the hull of `TI` and these points | `shield_apices`, `apex_count`, `h_corners`, `h_hull` |
+| §2: `H` is `TI` with a Shield pyramid raised on each hexagon | `shield_construction` |
 | Abstract, §3: the face planes are `jtI`'s 90 and `TI`'s 12 pentagon planes; `jtI` with its five-fold corners cut off | `h_planes`, `pent_ok`, `jti_two`, `ti_two`, `pk5_cut` |
 | Abstract, §4: with the DICTO Ogdoecontahedron a self-dual compound, core `rTI`, hull `jtI` | `polar_h`, `polar_o`, `core_real`, `hull_real` |
 | §2: the Shields raised together; one height at which neighbouring triangles lie in one plane | `shield_height`, `hhE_ok`, `hhE_inj` |
+| §2: 80 corners, 180 edges, 102 faces (Euler's formula) | `euler` |
 | §2: the 20 apices form a regular dodecahedron of edge `3/φ²` | `apex_dp`, `apex_edges`, `apex_edge_unit` |
-| §2 table: rhombus angles 56.68° and 123.32°; corners at 1.5315 and 1.6057 | `rhombus_diags`, `rhombus_cos`, `corner_radii`, `radii_unit` |
+| §2 table: rhombus angles 56.68° and 123.32°; corners at 1.5315 and 1.6057 | `rhombus_diags`, `rhombus_cos`, `corner_radii`, `radii_unit`, `radii_decimals` |
 | Abstract, §5: combinatorially k6tI with 30 pairs of coplanar triangles merged; not Archimedean, Catalan or Johnson | `face_apices`, `pyramids`; `sR_ne_sP` (faces not all regular, so neither Archimedean nor Johnson) and `face_shapes` (three face kinds, so not face-transitive, not Catalan) |
 
 Not formalised, with the reason: the stages of the Spheres of Dharma (§1) are another paper's construction (only its
 truncated icosahedron `TI` enters here); the catalogue search of §5 is a report of sources, not a mathematical statement;
 "combinatorially k6tI" is proved through the face incidences (`face_apices`, `pyramids`), since Mathlib has no
-combinatorial polyhedra or Conway operators to state an isomorphism; Euler's formula `80 − 180 + 102 = 2` is arithmetic on
-the proved counts. Face shapes are checked on the listed cyclic order of each face's corners, and angles through exact
+combinatorial polyhedra or Conway operators to state an isomorphism. Face shapes are checked on the listed cyclic order of each face's corners, and angles through exact
 cosines (law of cosines) rather than through a Mathlib angle. These limits are stated in
 `formalization.yaml` (`status`, `fidelity`) and in `CLAIMS.md`.
 
@@ -90,7 +94,9 @@ cosines (law of cosines) rather than through a Mathlib angle. These limits are s
 
 Each solid of DICTO's golden cycle is given by exact corners and face planes in ℤ[φ] (scaled to integers), and is proved
 to be both the solid of its planes and the hull of its corners from kernel-checked certificates (`DictoNesting/Hull.lean`,
-`DictoNesting/Cycle/St_*.lean`). `Grp7/Rec016.lean` reads the faces, sides, edges, edge angles and face distances of `H`
+`DictoNesting/HullFan.lean`, `DictoNesting/Cycle/St_*.lean`): every corner satisfies every plane, and a face-fan cover
+(each face's corners in cyclic order, the face across each edge with the exact edge multiple, positive fan triangles,
+and a pair of opposite corners) puts every point of the planes' solid in the hull. `Grp7/Rec016.lean` reads the faces, sides, edges, edge angles and face distances of `H`
 from its exact data by `decide +kernel`; `DictoNesting/Vol/H.lean` computes the volume of `H` exactly by a fan of
 tetrahedra (the Dehn library `DehnCanon/`, also the basis of DICTO's entry dehn-canon-lean, PALOMAR-2026-11-20-000003), and `Grp7/Rec016v.lean` restates it for `H` as a subset of `Fin 3 → ℝ`, scaled to the
 paper's units. `Grp7/Sphere.lean` holds the general lemmas: the polar of a hull of corners is the solid of the corners'
@@ -105,10 +111,10 @@ one, up to positive factors, with `jtI`'s 90 and the 12 pentagon planes.
 ## Checks
 
 * Full build (`lake build`) on a Linux machine; only the standard axioms `propext`, `Classical.choice`, `Quot.sound`
-  (or a subset) for all 43 compared theorems (`#print axioms`).
+  (or a subset) for all 46 compared theorems (`#print axioms`).
 * No `sorry`, `admit`, `native_decide` or `axiom` outside `Challenge.lean`.
-* Controls: 46 altered statements, each rejected: the 43 compared statements each altered (another solid, a wrong count,
-  shape, side, angle, distance, radius, edge, volume, sphere, scale, height or direction) and three exact checks with one number changed (a pole
+* Controls: 49 altered statements, each rejected: the 46 compared statements each altered (another solid, a wrong count,
+  shape, side, angle, distance, radius, edge, volume, sphere, scale, height, direction or Euler sum) and three exact checks with one number changed (a pole
   one unit off; a five-fold corner among `H`'s corners; a five-fold corner on `H`'s side of its pentagon plane).
 * `scripts/verify-comparator.sh`: the local comparator accepts `Solution.lean` against `Challenge.lean` with Lean's
   kernel, NanoDa and con-ron (`CON_RON_JOBS` limits con-ron's jobs on small machines).

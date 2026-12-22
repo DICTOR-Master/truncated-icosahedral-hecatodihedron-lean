@@ -165,4 +165,35 @@ theorem shield_height : ∀ k, ∀ s : ℝ, 0 < s →
     linarith [(mul_eq_zero.mp h2).resolve_right hne]
   · rintro rfl; ring
 
+/-- **Euler's formula** for the solid: its 80 distinct corners, 180 edges and 102 distinct face planes give
+`V − E + F = 2`. -/
+theorem euler : ((List.ofFn hP).dedup.length : ℤ) - edges.length + ((List.ofFn fun i => (hA i, hB i)).dedup.length : ℤ) = 2 := by
+  have h1 : (List.ofFn hP).dedup.length = 80 := by decide +kernel
+  have h2 : (List.ofFn fun i => (hA i, hB i)).dedup.length = 102 := by decide +kernel
+  rw [h1, h2, edge_count.1]; norm_num
+
+/-- **The paper's decimals**: the corner distances `√(11/4 − φ/4)` and `√(27/2 − 27φ/4)` round to 1.5315 and 1.6057. -/
+theorem radii_decimals : (1.53145 : ℝ) < Real.sqrt (11 / 4 - gold / 4) ∧ Real.sqrt (11 / 4 - gold / 4) < 1.53155 ∧
+    (1.60565 : ℝ) < Real.sqrt (27 / 2 - 27 * gold / 4) ∧ Real.sqrt (27 / 2 - 27 * gold / 4) < 1.60575 := by
+  have h5a : (2.2360679 : ℝ) < Real.sqrt 5 := by rw [Real.lt_sqrt (by norm_num)]; norm_num
+  have h5b : Real.sqrt 5 < 2.2360680 := by rw [Real.sqrt_lt' (by norm_num)]; norm_num
+  have hg : gold = (1 + Real.sqrt 5) / 2 := rfl
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · rw [Real.lt_sqrt (by norm_num), hg]; linarith
+  · rw [Real.sqrt_lt' (by norm_num), hg]; linarith
+  · rw [Real.lt_sqrt (by norm_num), hg]; linarith
+  · rw [Real.sqrt_lt' (by norm_num), hg]; linarith
+
+set_option synthInstance.maxHeartbeats 400000 in
+set_option synthInstance.maxSize 4096 in
+/-- **`H` is `TI` with a Shield pyramid raised on each hexagon**: on each of `TI`'s 20 hexagon planes the pole `pkP h`
+is a corner of `H` that is not a corner of `TI` and lies beyond that plane; every corner of `H` that is not a corner of
+`TI` is such a pole; and `H` is the hull of `TI`'s corners and these 20 apices. -/
+theorem shield_construction :
+    (∀ h, tiOn h = 6 → (∃ j, hP j = pkP h ∧ ∀ k, tiP k ≠ hP j) ∧
+      zpPos (zpSub (zvDot (tiA h) (pkP h)) (tiB h)) = true) ∧
+    (∀ j, (∀ k, tiP k ≠ hP j) → ∃ h, tiOn h = 6 ∧ pkP h = hP j) ∧
+    cornerSolid hP = convexHull ℝ (evV '' (Set.range tiP ∪ apices)) :=
+  ⟨by decide +kernel, by decide +kernel, h_hull⟩
+
 end Grp7.Rec016c

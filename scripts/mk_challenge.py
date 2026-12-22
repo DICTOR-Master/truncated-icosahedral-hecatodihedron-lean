@@ -89,7 +89,7 @@ THMS += [(n, R016B) for n in ["pk_poles", "pk_polar", "pk_polar_ti", "pk_deg_eq"
                               "apex_count", "h_corners", "h_hull", "pent_ok", "h_planes", "pk5_cut"]]
 THMS += [(n, R016C) for n in ["corner_radii", "radii_unit", "apex_idx", "apex_dp", "apex_edges", "apex_edge_unit",
                               "rhombus_diags", "rhombus_cos", "face_apices", "pyramids", "hhE_ok", "hhE_inj",
-                              "shield_height"]]
+                              "shield_height", "euler", "radii_decimals", "shield_construction"]]
 THMS += [(n, R009B) for n in ["midsphere_touch", "midsphere_cuts", "polar_h", "polar_o", "core_real", "hull_real"]]
 
 HEADER = """/-!
