@@ -133,6 +133,32 @@ theorem hhE_ok : ∀ k, ∃ i, (VolH.fL i).length = 4 ∧ (hhE k).1 ∈ VolH.fL 
 
 theorem hhE_inj : ∀ k l, (hhE k).2.2 = (hhE l).2.2 → k = l := by decide +kernel
 
+set_option synthInstance.maxHeartbeats 400000 in
+set_option synthInstance.maxSize 4096 in
+/-- **Where the midsphere touches**: for each triangle and each rhombus, the touch point `qc i` is the midpoint of the
+face's two corners of `TI`: for a triangle the midpoint of its base, a boundary edge; for a rhombus the midpoint of its
+short diagonal, the rhombus's centre. -/
+theorem touch_mid : ∀ i, (VolH.fL i).length = 3 ∨ (VolH.fL i).length = 4 → ∃ a ∈ VolH.fL i, ∃ b ∈ VolH.fL i,
+    a ≠ b ∧ isApex a = false ∧ isApex b = false ∧ zvSmul (2, 0) (qc i) = zvAdd (hP a) (hP b) := by
+  decide +kernel
+
+/-- The corners of `H` on both planes `h1`, `h2` of `TI`. -/
+def hexPair (h1 h2 : Fin 32) : List (Fin 80) :=
+  (List.finRange 80).filter fun j => decide (zvDot (tiA h1) (hP j) = tiB h1) && decide (zvDot (tiA h2) (hP j) = tiB h2)
+
+set_option synthInstance.maxHeartbeats 400000 in
+set_option synthInstance.maxSize 4096 in
+/-- **`hhE` covers every hexagon–hexagon edge of `TI`, with the poles of its two hexagons**: for any two hexagon planes
+`h1 < h2` of `TI` and any two corners `a < b` of `H` on both, some entry of `hhE` is the edge `a b` (in either order)
+with the apices `pkP h1`, `pkP h2` (in either order); and exactly 30 pairs of hexagon planes share two corners. -/
+theorem hhE_cover : (∀ h1 h2 : Fin 32, h1 < h2 → tiOn h1 = 6 → tiOn h2 = 6 →
+    ∀ a ∈ hexPair h1 h2, ∀ b ∈ hexPair h1 h2, a < b → ∃ k,
+      (((hhE k).1 = a ∧ (hhE k).2.1 = b) ∨ ((hhE k).1 = b ∧ (hhE k).2.1 = a)) ∧
+      ((hP (hhE k).2.2.1 = pkP h1 ∧ hP (hhE k).2.2.2 = pkP h2) ∨ (hP (hhE k).2.2.1 = pkP h2 ∧ hP (hhE k).2.2.2 = pkP h1))) ∧
+    ((List.finRange 32).flatMap fun h1 => (List.finRange 32).filter fun h2 => decide (h1 < h2) && decide (tiOn h1 = 6) &&
+      decide (tiOn h2 = 6) && decide ((hexPair h1 h2).length = 2)).length = 30 := by
+  constructor <;> decide +kernel
+
 def pT (k : Fin 30) : ZP :=
   ztrip (zvSub (hP (hhE k).2.1) (hP (hhE k).1)) (hP (hhE k).2.2.1) (hP (hhE k).2.2.2)
 def qT (k : Fin 30) : ZP :=

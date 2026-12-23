@@ -183,24 +183,20 @@ def pentB (k : Fin 12) : ZP := tiB (pent k)
 theorem pent_ok : ∀ i, tiOn i = 5 ↔ ∃ k, pent k = i := by decide +kernel
 
 /-- `jtI`'s 90 planes followed by the 12 pentagon planes. -/
-def cA (k : Fin 102) : ZV := if h : k.val < 90 then jtiA ⟨k.val, h⟩ else pentA ⟨k.val - 90, by omega⟩
-def cB (k : Fin 102) : ZP := if h : k.val < 90 then jtiB ⟨k.val, h⟩ else pentB ⟨k.val - 90, by omega⟩
+def cA : Fin 102 → ZV := Fin.append jtiA pentA
+def cB : Fin 102 → ZP := Fin.append jtiB pentB
 
 lemma faceSolid_c : faceSolid cA cB = faceSolid jtiA jtiB ∩ faceSolid pentA pentB := by
   ext x
   simp only [faceSolid, mem_setOf_eq, mem_inter_iff]
   constructor
   · intro h
-    refine ⟨fun i => ?_, fun k => ?_⟩
-    · have := h ⟨i.val, by omega⟩
-      simpa only [cA, cB, i.isLt, dite_true] using this
-    · have := h ⟨k.val + 90, by omega⟩
-      have e : (⟨k.val + 90 - 90, by omega⟩ : Fin 12) = k := Fin.ext (by simp)
-      simpa only [cA, cB, show ¬ (k.val + 90 < 90) by omega, dite_false, e] using this
+    exact ⟨fun i => by simpa only [cA, cB, Fin.append_left] using h (Fin.castAdd 12 i),
+      fun k => by simpa only [cA, cB, Fin.append_right] using h (Fin.natAdd 90 k)⟩
   · rintro ⟨h1, h2⟩ k
-    by_cases hk : k.val < 90
-    · simp only [cA, cB, hk, dite_true]; exact h1 _
-    · simp only [cA, cB, hk, dite_false]; exact h2 _
+    refine Fin.addCases (m := 90) (n := 12) (motive := fun k => fLin (cA k) x ≤ ev (cB k)) (fun i => ?_) (fun i => ?_) k
+    · simpa only [cA, cB, Fin.append_left] using h1 i
+    · simpa only [cA, cB, Fin.append_right] using h2 i
 
 /-- Plane `k` of `H` is plane `sigH k` of the list `cA`, `cB`. -/
 def sigH : Fin 102 → Fin 102 := ![14, 15, 16, 19, 20, 21, 57, 80, 29, 31, 32, 33, 64, 63, 2, 81, 61, 77, 0, 35, 41, 54, 4, 3, 69, 84, 83, 66, 59, 28, 86, 85, 74, 71, 25, 34, 36, 7, 8, 22, 11, 12, 75, 89, 43, 45, 39, 44, 55, 52, 49, 50, 82, 58, 23, 10, 73, 87, 26, 17, 97, 78, 40, 90, 1, 67, 60, 27, 13, 37, 46, 99, 6, 65, 91, 92, 68, 30, 72, 79, 95, 53, 47, 93, 9, 96, 24, 88, 42, 38, 100, 51, 48, 94, 5, 70, 56, 62, 76, 101, 18, 98]
@@ -209,6 +205,26 @@ def sigH : Fin 102 → Fin 102 := ![14, 15, 16, 19, 20, 21, 57, 80, 29, 31, 32, 
 theorem h_planes : cornerSolid hP = cornerSolid jtiP ∩ faceSolid pentA pentB := by
   rw [← h_two, ← jti_two, ← faceSolid_c]
   exact faceSolid_eq_of_match sigH (by decide +kernel) (by decide)
+
+/-- **The one-to-one match of the plane lists behind `h_planes`**: plane `k` of `H` bounds the same half-space as plane
+`sigH k` of the list `cA`, `cB` (`jtI`'s 90 planes, then `TI`'s 12 pentagon planes), and `sigH` is one to one and onto. -/
+theorem planes_match : (∀ k (x : Fin 3 → ℝ), fLin (hA k) x ≤ ev (hB k) ↔ fLin (cA (sigH k)) x ≤ ev (cB (sigH k))) ∧
+    (∀ k l, sigH k = sigH l → k = l) ∧ (∀ j, ∃ k, sigH k = j) := by
+  have h : ∀ k, crossB (hA k) (hB k) (cA (sigH k)) (cB (sigH k)) = true := by decide +kernel
+  exact ⟨fun k x => (half_iff_of_cross (h k) x).symm, by decide +kernel, by decide +kernel⟩
+
+/-- **The pentagon plane that cuts off each five-fold pole**: a five-fold corner `pkP i` of the pentakis dodecahedron is
+the pole of the pentagon plane `pent k = i` of `TI`, and lies strictly beyond that plane. -/
+theorem pk5_plane : ∀ i, pkDeg i = 5 → ∃ k, pent k = i ∧ ev (pentB k) < fLin (pentA k) (evV (pkP i)) := by
+  have hk : ∀ i, pkDeg i = 5 → ∃ k, pent k = i ∧ zpPos (zpSub (zvDot (tiA i) (pkP i)) (tiB i)) = true := by
+    decide +kernel
+  intro i hi
+  obtain ⟨k, rfl, hp⟩ := hk i hi
+  refine ⟨k, rfl, ?_⟩
+  have h2 := ev_pos hp
+  simp only [pentA, pentB, fLin_evV]
+  rw [ev_sub] at h2
+  linarith
 
 /-- **The 12 five-fold corners of the pentakis dodecahedron are cut off**: each lies beyond its own pentagon plane. -/
 theorem pk5_cut : ∀ i, pkDeg i = 5 → evV (pkP i) ∉ cornerSolid hP := by

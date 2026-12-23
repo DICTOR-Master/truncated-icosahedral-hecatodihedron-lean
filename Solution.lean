@@ -24,25 +24,35 @@ Ogdoecontahedron; `pkP i` is the pole of `TI`'s face plane `i`. `nOn i` counts t
 `tiOn i` those of `TI` on its plane `i`, `pkDeg i` the planes `tiP j · x = r2` through `pkP i`; `apices` are the poles
 `pkP i` with `pkDeg i = 6`; `pent` lists `TI`'s pentagon planes (`pentA`, `pentB`). `VolH.fL i` lists the corners of face
 `i` in cyclic order, `side i k`, `diag i k` the squared sides and diagonals (`d2`), `sP`, `sR`, `dP` the squared pentagon
-side, rhombus side and pentagon diagonal; `inc j` the faces through corner `j`, `edges` the pairs of corners on two
-common faces, `cosB e v d` the test `cos² = v / d` (acute) for the angle of the two face normals at edge `e`.
+side, rhombus side and pentagon diagonal; `inc j` the faces through corner `j`, `common j k` the faces through both
+corners, `edges` the pairs of corners on two common faces, `cosB e v d` the test `cos² = v / d` (acute) for the angle of
+the two face normals at edge `e`. `cA`, `cB` list `jtI`'s 90 planes followed by the 12 pentagon planes, and `sigH`
+matches `H`'s planes with them; `hexPair h1 h2` lists the corners of `H` on both planes `h1`, `h2` of `TI`.
 
 1. `h_two`, `ti_two`, `jti_two`: `H`, `TI` and `jtI` are both the hull of their corners and the solid of their planes.
 2. `face_counts`, `face_shapes`, `sR_ne_sP`, `sides_unit`: `H` has 102 faces, **12 regular pentagons (side `1/φ`), 30
-   rhombi and 60 isosceles triangles** (legs `√(33/4 − 7√5/2)` ≈ 0.65097, base `1/φ`); `edge_count`: **180 edges**;
+   rhombi and 60 isosceles triangles** (legs `√(33/4 − 7√5/2)` ≈ 0.65097, base `1/φ`); `fL_on`, `fL_cyc`, `inc_ok`: the
+   listed corners of each face are exactly the corners of `H` on its plane, consecutive ones lie on two common planes (so
+   the list runs round the face's boundary, edge by edge), and `inc j` lists exactly the planes through corner `j`: the
+   face shapes, edges and edge angles are read from these lists; `edge_count`: **180 edges**;
    `dihedral`: **only two edge angles**, normal-angle cosines² `(17 + 9φ)/36` on 120 edges (≈ 159.45°) and
    `(43 − φ)/45` on 60 (≈ 163.53°); `volume_paper`: volume `(189√5 − 365)/4` ≈ 14.4042 in the paper's units.
 3. `face_dist`: the 90 rhombi and triangles are at distance `3/2` from the centre and the 12 pentagons at
-   `√((43 − φ)/20)` ≈ 1.4384; `no_insphere`: **no insphere**; `midsphere_touch`: the midsphere touches each rhombus and
-   triangle (at the pole `qc i`, inside the face) and lies on `H`'s side; `midsphere_cuts`: the pentagon planes cut it.
+   `√((43 − φ)/20)` ≈ 1.4384; `no_insphere`: **no insphere**: for any centre `x` and radius `r`, a triangle plane and
+   its opposite plane (central symmetry) force `r = 3/2`, a pentagon plane and its opposite force `r` ≈ 1.4384;
+   `midsphere_touch`: the midsphere touches each rhombus and triangle at the pole `qc i` only, which lies on the face,
+   and lies on `H`'s side; `touch_mid`: `qc i` is the midpoint of the face's two corners of `TI`, the centre of each
+   rhombus and the midpoint of the base (a boundary edge) of each triangle; `midsphere_cuts`: the pentagon planes cut it.
 4. `pk_poles`, `pk_polar`, `pk_polar_ti`: the 32 poles of `TI`'s face planes span the **canonical pentakis
    dodecahedron**, the polar of `TI` in its midsphere (and its polar is `TI`); `pk_deg_eq`, `pk_degrees`: 12 five-fold
    corners (poles of the pentagons) and 20 three-fold corners (poles of the hexagons).
 5. `shield_apices`, `apex_count`: **the 20 Shield apices (the corners of `H` that are not corners of `TI`) are exactly
    the 20 three-fold corners of the canonical pentakis dodecahedron**; `h_corners`, `h_hull`: `H`'s corners are `TI`'s
    60 and these 20, and `H` is their convex hull.
-6. `pent_ok`, `h_planes`: **`H` is `jtI` cut by `TI`'s 12 pentagon planes** (102 = 90 + 12); `pk5_cut`: the 12
-   five-fold corners of the pentakis dodecahedron lie outside `H` (cut off).
+6. `pent_ok`, `h_planes`: **`H` is `jtI` cut by `TI`'s 12 pentagon planes** (102 = 90 + 12); `planes_match`: the match
+   behind it, each plane of `H` bounding the same half-space as one plane of `jtI` or one pentagon plane, one to one;
+   `pk5_cut`, `pk5_plane`: the 12 five-fold corners of the pentakis dodecahedron lie outside `H` (cut off), each strictly
+   beyond the pentagon plane whose pole it is.
 7. `polar_h`, `polar_o`: the polar of `H` in the midsphere is the DICTO Ogdoecontahedron `O`, and the polar of `O` is
    `H` (self-dual compound); `core_real`, `hull_real`: `H ∩ O` is the rectified truncated icosahedron and the hull of
    both is `jtI`.
@@ -56,9 +66,10 @@ common faces, `cosB e v d` the test `cos² = v / d` (acute) for the angle of the
 10. `face_apices`, `pyramids`: a pentagon holds no apex (`isApex`, `apexCount`), a rhombus two opposite apices, a
    triangle one, and each apex is the pole of a hexagon of `TI` holding the face's corners of `TI`: splitting each rhombus
    along its short diagonal gives Conway's k6tI on `TI` (60 + 2·30 triangles and 12 pentagons, 132 faces).
-11. `hhE_ok`, `hhE_inj`, `shield_height`: for each of the 30 rhombi, read as a hexagon–hexagon edge `a b` of `TI` with the
-   apices `u v` across it (`hhE`), the triangles `a b (s u)` and `a b (s v)` (apices moved along their axes, `s > 0`) are
-   coplanar (`trip`, the triple product, vanishes) exactly when `s = 1`: the one Shield height.
+11. `hhE_ok`, `hhE_inj`, `hhE_cover`, `shield_height`: `hhE` lists the 30 rhombi, each read as a hexagon–hexagon edge
+   `a b` of `TI` with the apices `u v` across it, and covers every edge shared by two hexagons of `TI`, with the poles of
+   those two hexagons as its apices; for each entry the triangles `a b (s u)` and `a b (s v)` (apices moved along their
+   axes, `s > 0`) are coplanar (`trip`, the triple product, vanishes) exactly when `s = 1`: the one Shield height.
 
 Not stated here: the in-between stages of the Spheres of Dharma (another paper's construction), the catalogue search
 of §5 (a report of sources, not mathematics), and the descriptive remarks of §§1, 4 and 5.
@@ -538,6 +549,14 @@ def apices : Set ZV := {v | ∃ i, pkDeg i = 6 ∧ pkP i = v}
 def pent : Fin 12 → Fin 32 := ![2, 4, 5, 8, 11, 13, 15, 18, 23, 25, 27, 31]
 def pentA (k : Fin 12) : ZV := tiA (pent k)
 def pentB (k : Fin 12) : ZP := tiB (pent k)
+/-- `jtI`'s 90 planes followed by the 12 pentagon planes. -/
+def cA : Fin 102 → ZV := Fin.append jtiA pentA
+def cB : Fin 102 → ZP := Fin.append jtiB pentB
+/-- Plane `k` of `H` is plane `sigH k` of the list `cA`, `cB`. -/
+def sigH : Fin 102 → Fin 102 := ![14, 15, 16, 19, 20, 21, 57, 80, 29, 31, 32, 33, 64, 63, 2, 81, 61, 77, 0, 35, 41,
+  54, 4, 3, 69, 84, 83, 66, 59, 28, 86, 85, 74, 71, 25, 34, 36, 7, 8, 22, 11, 12, 75, 89, 43, 45, 39, 44, 55, 52, 49,
+  50, 82, 58, 23, 10, 73, 87, 26, 17, 97, 78, 40, 90, 1, 67, 60, 27, 13, 37, 46, 99, 6, 65, 91, 92, 68, 30, 72, 79,
+  95, 53, 47, 93, 9, 96, 24, 88, 42, 38, 100, 51, 48, 94, 5, 70, 56, 62, 76, 101, 18, 98]
 
 -- from Rec016c.lean
 
@@ -561,6 +580,9 @@ def apexCount (i : Fin 102) : ℕ := ((VolH.fL i).filter isApex).length
 /-- The triple product `x · (y × z)`. -/
 def trip (x y z : Fin 3 → ℝ) : ℝ :=
   x 0 * (y 1 * z 2 - y 2 * z 1) - x 1 * (y 0 * z 2 - y 2 * z 0) + x 2 * (y 0 * z 1 - y 1 * z 0)
+/-- The corners of `H` on both planes `h1`, `h2` of `TI`. -/
+def hexPair (h1 h2 : Fin 32) : List (Fin 80) :=
+  (List.finRange 80).filter fun j => decide (zvDot (tiA h1) (hP j) = tiB h1) && decide (zvDot (tiA h2) (hP j) = tiB h2)
 
 -- from St_h.lean
 /-- H: the hull of its corners is the solid of its face planes. -/
@@ -604,13 +626,30 @@ theorem sides_unit : ev sP / 228 ^ 2 = 2 - gold ∧ ev sR / 228 ^ 2 = 33 / 4 - 7
   apply Grp7.Rec016.sides_unit <;> assumption
 
 -- from Rec016.lean
+/-- The listed corners of each face lie on its plane, and they are all the corners on it. -/
+theorem fL_on : (∀ i, ∀ j ∈ VolH.fL i, zvDot (hA i) (hP j) = hB i) ∧ (∀ i, (VolH.fL i).length = nOn i) := by
+  apply Grp7.Rec016.fL_on <;> assumption
+
+-- from Rec016.lean
+/-- `inc j` lists exactly the face planes of `H` through corner `j`. -/
+theorem inc_ok : ∀ j i, i ∈ inc j ↔ zvDot (hA i) (hP j) = hB i := by
+  apply Grp7.Rec016.inc_ok <;> assumption
+
+-- from Rec016.lean
+/-- **The listed order is the boundary order**: any two consecutive corners of a face's list (`VolH.fL`, cyclically)
+lie on two common face planes, so the segment between them is an edge of the face and of `H`. -/
+theorem fL_cyc : ∀ i, ∀ k < (VolH.fL i).length,
+    2 ≤ (common ((VolH.fL i).getD k 0) ((VolH.fL i).getD ((k + 1) % (VolH.fL i).length) 0)).length := by
+  apply Grp7.Rec016.fL_cyc <;> assumption
+
+-- from Rec016.lean
 /-- **180 edges**: pairs of corners lying together on (exactly) two face planes. -/
 theorem edge_count : edges.length = 180 ∧ ∀ e ∈ edges, (common e.1 e.2).length = 2 := by
   apply Grp7.Rec016.edge_count <;> assumption
 
 -- from Rec016.lean
 /-- **Two dihedral angles**: at every edge the two face normals make an acute angle with cos² `(17 + 9φ)/36` (120
-edges; dihedral ≈ 159.45°) or `(43 − φ)/45` (60 edges; ≈ 163.53°). The check runs on chunks of ten edges. -/
+edges; dihedral ≈ 159.45°) or `(43 − φ)/45` (60 edges; ≈ 163.53°). Each edge is checked by its own lemma `dE…`; chunks of ten edges assemble them. -/
 theorem dihedral : (∀ e ∈ edges, cosB e (17, 9) 36 = true ∨ cosB e (43, -1) 45 = true) ∧
     (edges.filter fun e => cosB e (17, 9) 36).length = 120 ∧ (edges.filter fun e => cosB e (43, -1) 45).length = 60 := by
   apply Grp7.Rec016.dihedral <;> assumption
@@ -692,9 +731,22 @@ theorem h_planes : cornerSolid hP = cornerSolid jtiP ∩ faceSolid pentA pentB :
   apply Grp7.Rec016b.h_planes <;> assumption
 
 -- from Rec016b.lean
+/-- **The one-to-one match of the plane lists behind `h_planes`**: plane `k` of `H` bounds the same half-space as plane
+`sigH k` of the list `cA`, `cB` (`jtI`'s 90 planes, then `TI`'s 12 pentagon planes), and `sigH` is one to one and onto. -/
+theorem planes_match : (∀ k (x : Fin 3 → ℝ), fLin (hA k) x ≤ ev (hB k) ↔ fLin (cA (sigH k)) x ≤ ev (cB (sigH k))) ∧
+    (∀ k l, sigH k = sigH l → k = l) ∧ (∀ j, ∃ k, sigH k = j) := by
+  apply Grp7.Rec016b.planes_match <;> assumption
+
+-- from Rec016b.lean
 /-- **The 12 five-fold corners of the pentakis dodecahedron are cut off**: each lies beyond its own pentagon plane. -/
 theorem pk5_cut : ∀ i, pkDeg i = 5 → evV (pkP i) ∉ cornerSolid hP := by
   apply Grp7.Rec016b.pk5_cut <;> assumption
+
+-- from Rec016b.lean
+/-- **The pentagon plane that cuts off each five-fold pole**: a five-fold corner `pkP i` of the pentakis dodecahedron is
+the pole of the pentagon plane `pent k = i` of `TI`, and lies strictly beyond that plane. -/
+theorem pk5_plane : ∀ i, pkDeg i = 5 → ∃ k, pent k = i ∧ ev (pentB k) < fLin (pentA k) (evV (pkP i)) := by
+  apply Grp7.Rec016b.pk5_plane <;> assumption
 
 -- from Rec016c.lean
 /-- **Two corner distances**: `TI`'s corners at `rT2`, the apices at `rA2`. -/
@@ -771,6 +823,18 @@ theorem hhE_inj : ∀ k l, (hhE k).2.2 = (hhE l).2.2 → k = l := by
   apply Grp7.Rec016c.hhE_inj <;> assumption
 
 -- from Rec016c.lean
+/-- **`hhE` covers every hexagon–hexagon edge of `TI`, with the poles of its two hexagons**: for any two hexagon planes
+`h1 < h2` of `TI` and any two corners `a < b` of `H` on both, some entry of `hhE` is the edge `a b` (in either order)
+with the apices `pkP h1`, `pkP h2` (in either order); and exactly 30 pairs of hexagon planes share two corners. -/
+theorem hhE_cover : (∀ h1 h2 : Fin 32, h1 < h2 → tiOn h1 = 6 → tiOn h2 = 6 →
+    ∀ a ∈ hexPair h1 h2, ∀ b ∈ hexPair h1 h2, a < b → ∃ k,
+      (((hhE k).1 = a ∧ (hhE k).2.1 = b) ∨ ((hhE k).1 = b ∧ (hhE k).2.1 = a)) ∧
+      ((hP (hhE k).2.2.1 = pkP h1 ∧ hP (hhE k).2.2.2 = pkP h2) ∨ (hP (hhE k).2.2.1 = pkP h2 ∧ hP (hhE k).2.2.2 = pkP h1))) ∧
+    ((List.finRange 32).flatMap fun h1 => (List.finRange 32).filter fun h2 => decide (h1 < h2) && decide (tiOn h1 = 6) &&
+      decide (tiOn h2 = 6) && decide ((hexPair h1 h2).length = 2)).length = 30 := by
+  apply Grp7.Rec016c.hhE_cover <;> assumption
+
+-- from Rec016c.lean
 /-- **The Shield height**: across each of the 30 hexagon–hexagon edges `a b` of `TI`, with the apices `u`, `v` of the two
 Shields moved along their axes to `s u`, `s v` (`s > 0`), the two triangles `a b (s u)` and `a b (s v)` lie in one plane
 (the triple product of `b − a`, `s u − a`, `s v − a` vanishes) exactly when `s = 1`, the apices of `H`. -/
@@ -801,6 +865,14 @@ theorem shield_construction :
     (∀ j, (∀ k, tiP k ≠ hP j) → ∃ h, tiOn h = 6 ∧ pkP h = hP j) ∧
     cornerSolid hP = convexHull ℝ (evV '' (Set.range tiP ∪ apices)) := by
   apply Grp7.Rec016c.shield_construction <;> assumption
+
+-- from Rec016c.lean
+/-- **Where the midsphere touches**: for each triangle and each rhombus, the touch point `qc i` is the midpoint of the
+face's two corners of `TI`: for a triangle the midpoint of its base, a boundary edge; for a rhombus the midpoint of its
+short diagonal, the rhombus's centre. -/
+theorem touch_mid : ∀ i, (VolH.fL i).length = 3 ∨ (VolH.fL i).length = 4 → ∃ a ∈ VolH.fL i, ∃ b ∈ VolH.fL i,
+    a ≠ b ∧ isApex a = false ∧ isApex b = false ∧ zvSmul (2, 0) (qc i) = zvAdd (hP a) (hP b) := by
+  apply Grp7.Rec016c.touch_mid <;> assumption
 
 -- from Rec009b.lean
 /-- **The midsphere touches the 90 faces of `H` with three or four corners**: the face plane meets the sphere only at the

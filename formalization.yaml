@@ -13,7 +13,12 @@ project:
     convex with 12 regular pentagons, 30 rhombi and 60 isosceles
     triangles, 180 edges and only two dihedral angles (exact cosines), and
     volume (189 sqrt 5 - 365)/4; its 90 rhombi and triangles touch TI's
-    midsphere while the pentagons lie closer, so it has no insphere; the
+    midsphere (at the centre of each rhombus and the midpoint of the base
+    of each triangle) while the pentagons lie closer, so it has no
+    insphere (a centre at one distance r from a face plane and from its
+    opposite plane has r equal to that plane's distance from the centre:
+    3/2 for opposite triangle planes, about 1.4384 for opposite pentagon
+    planes); the
     polar of TI in its midsphere, the canonical pentakis dodecahedron, is
     the hull of the 32 poles of TI's face planes, with 12 five-fold and 20
     three-fold corners; the 20 Shield apices are exactly its three-fold
@@ -52,17 +57,20 @@ sources:
     note: >-
       Section 2: h_two, face_counts, face_shapes, sR_ne_sP, sides_unit
       (102 faces, 80 corners, 12 regular pentagons, 30 rhombi, 60 isosceles
-      triangles, the sides), edge_count, dihedral (180 edges, two edge
-      angles), face_dist, no_insphere, midsphere_touch, midsphere_cuts (90
+      triangles, the sides; fL_on, fL_cyc, inc_ok tie the face lists and
+      incidences to the planes), edge_count, dihedral (180 edges, two edge
+      angles), face_dist, no_insphere, midsphere_touch, touch_mid,
+      midsphere_cuts (90
       faces on the midsphere, pentagons at 1.4384, no insphere),
       volume_paper (the table's volume). Section 3: pk_poles, pk_polar,
       pk_polar_ti, pk_deg_eq, pk_degrees (the canonical pentakis
       dodecahedron and its 12 + 20 corners), shield_apices, apex_count,
       h_corners, h_hull (the 20 Shield apices are its three-fold corners; H
-      is the hull of TI and them), pent_ok, h_planes, jti_two, ti_two,
-      pk5_cut (H is jtI cut at the 12 pentagon planes). Section 2 also:
+      is the hull of TI and them), pent_ok, h_planes, planes_match,
+      jti_two, ti_two, pk5_cut, pk5_plane (H is jtI cut at the 12 pentagon
+      planes). Section 2 also:
       corner_radii, radii_unit, apex_dp, apex_edges, apex_edge_unit,
-      rhombus_diags, rhombus_cos, shield_height (corner distances, the
+      rhombus_diags, rhombus_cos, hhE_cover, shield_height (corner distances, the
       apices' dodecahedron, rhombus angles, the Shield height); Section 5:
       face_apices, pyramids (k6tI). Section 4: polar_h, polar_o, core_real,
       hull_real (the self-dual compound with the DICTO Ogdoecontahedron, its
@@ -125,20 +133,24 @@ related_formalizations:
 
 status:
   scope: >-
-    Formalised (Challenge, 46 theorems): h_two, ti_two, jti_two (two
+    Formalised (Challenge, 53 theorems): h_two, ti_two, jti_two (two
     descriptions of H, TI, jtI); face_counts, face_shapes, sR_ne_sP,
-    sides_unit, edge_count, dihedral, volume_paper (faces, sides, edges,
-    edge angles, volume); face_dist, no_insphere, midsphere_touch,
-    midsphere_cuts (face distances, the midsphere touch, no insphere);
+    sides_unit, fL_on, inc_ok, fL_cyc, edge_count, dihedral, volume_paper
+    (faces, sides, the face lists and incidences, edges, edge angles,
+    volume); face_dist, no_insphere, midsphere_touch, touch_mid,
+    midsphere_cuts (face distances, the midsphere touch and its points,
+    no insphere);
     pk_poles, pk_polar, pk_polar_ti, pk_deg_eq, pk_degrees (the canonical
     pentakis dodecahedron); shield_apices, apex_count, h_corners, h_hull
-    (the Shield apices); pent_ok, h_planes, pk5_cut (H as jtI cut at the
-    pentagon planes); polar_h, polar_o, core_real, hull_real (the
+    (the Shield apices); pent_ok, h_planes, planes_match, pk5_cut,
+    pk5_plane (H as jtI cut at the pentagon planes, the plane match and
+    the cutting plane of each five-fold pole); polar_h, polar_o, core_real, hull_real (the
     self-dual compound, its core and hull); corner_radii, radii_unit,
     apex_idx, apex_dp, apex_edges, apex_edge_unit (the corner distances
     and the apices' regular dodecahedron of edge 3/phi^2); rhombus_diags,
     rhombus_cos (the rhombus angles); face_apices, pyramids (the k6tI
-    incidences); hhE_ok, hhE_inj, shield_height (the one Shield height); euler
+    incidences); hhE_ok, hhE_inj, hhE_cover, shield_height (the one
+    Shield height, with every hexagon-hexagon edge covered); euler
     (Euler's formula 80 - 180 + 102 = 2 on the exact data); radii_decimals
     (the paper's decimals 1.5315 and 1.6057); shield_construction (H is TI
     with a Shield pyramid raised on each hexagon).
@@ -182,8 +194,9 @@ automation:
     DICTO posed the formalization and directed the work; every definition,
     statement and proof was written by the agent. The build was checked by a
     full recompilation and #print axioms (only propext, Classical.choice and
-    Quot.sound, or a subset, for all 46 theorems), and 49 altered statements
-    were each rejected: each of the 46 compared statements altered (another
+    Quot.sound, or a subset, for all 53 theorems), and 56 altered statements
+    (controls run during development, not part of this repository) were
+    each rejected: each of the 53 compared statements altered (another
     solid, 61 triangles, a hexagonal face, equilateral triangles, a wrong
     side, 181 edges, 121 edges of one angle, the pentagons at distance 3/2,
     an insphere, a wrong volume, an Euler sum of 3, a corner distance read as 1.5316, pyramids on the pentagons, the poles and the polar in a sphere one
@@ -194,7 +207,12 @@ automation:
     core as TI, the hull as H, the apices at TI's radius, a wrong radius,
     apex scale or edge, 31 apex edges, square rhombi, a wrong cosine, two
     apices on a triangle, apices as poles of pentagons, a TI corner as an
-    apex, two rhombi with the same apices, coplanarity at s = 2) and three exact checks with one number
+    apex, two rhombi with the same apices, coplanarity at s = 2, a face
+    list longer than its plane's corners, an incidence off its plane,
+    corners two apart on two common planes, two planes matched with one,
+    the three-fold poles cut by pentagon planes, hhE covering the
+    pentagon-hexagon edges, the pentagons touched at a midpoint of two
+    corners) and three exact checks with one number
     changed (a pole one unit off, a five-fold corner among H's corners, a
     five-fold corner on H's side of its pentagon plane). No independent
     human line-by-line audit of the Lean code has been made.
@@ -217,9 +235,9 @@ fidelity:
     the face, and the ball lies on H's side. (5) Edge angles are given by
     the exact cos^2 of the angle between the two face normals (the dihedral
     angle is its supplement); the degree values are the paper's decimals.
-    (6) Face shapes are checked on the listed cyclic corner order of each
-    face (VolH.fL), which face_shapes and nOn tie to all corners on the
-    plane. (7) Rhombus angles are given by exact cosines through the law
+    (6) Face shapes are checked on the listed corners of each face
+    (VolH.fL): fL_on shows they are all the corners on the plane and
+    fL_cyc that consecutive ones are joined by edges (boundary order). (7) Rhombus angles are given by exact cosines through the law
     of cosines; coplanarity of four points by the vanishing triple product
     (trip). (8) The Shield height is stated by moving the apices along
     their axes through the centre by a common factor s.
@@ -247,12 +265,12 @@ alignment:
       lean: "TIHecatodihedron.face_shapes"
       module: "Challenge"
       status: "proved"
-      note: "With h_two, face_counts, sR_ne_sP and sides_unit."
+      note: "With h_two, face_counts, fL_on, fL_cyc, sR_ne_sP and sides_unit."
     - source: "#28, Abstract and Section 2 (180 edges, only two edge angles 159.45 and 163.53 degrees)"
       lean: "TIHecatodihedron.dihedral"
       module: "Challenge"
       status: "proved"
-      note: "With edge_count. Exact cos^2 of the normal angles."
+      note: "With edge_count and inc_ok. Exact cos^2 of the normal angles."
     - source: "#28, Section 2 table (volume 14.4042)"
       lean: "TIHecatodihedron.volume_paper"
       module: "Challenge"
@@ -262,7 +280,7 @@ alignment:
       lean: "TIHecatodihedron.no_insphere"
       module: "Challenge"
       status: "proved"
-      note: "With face_dist, midsphere_touch and midsphere_cuts."
+      note: "With face_dist, midsphere_touch, touch_mid and midsphere_cuts."
     - source: "#28, Section 3 (the canonical pentakis dodecahedron, TI's polar in its midsphere, with 12 five-fold and 20 three-fold vertices)"
       lean: "TIHecatodihedron.pk_polar"
       module: "Challenge"
@@ -277,7 +295,7 @@ alignment:
       lean: "TIHecatodihedron.h_planes"
       module: "Challenge"
       status: "proved"
-      note: "With pent_ok, jti_two and pk5_cut."
+      note: "With planes_match, pent_ok, jti_two, pk5_cut and pk5_plane."
     - source: "#28, Abstract and Section 4 (the polar is the DICTO Ogdoecontahedron; self-dual compound; core rTI, hull jtI)"
       lean: "TIHecatodihedron.polar_h"
       module: "Challenge"
@@ -307,7 +325,7 @@ alignment:
       lean: "TIHecatodihedron.shield_height"
       module: "Challenge"
       status: "proved"
-      note: "With hhE_ok and hhE_inj."
+      note: "With hhE_ok, hhE_inj and hhE_cover."
     - source: "#28, Abstract and Section 5 (combinatorially k6tI with 30 pairs of coplanar triangles merged)"
       lean: "TIHecatodihedron.pyramids"
       module: "Challenge"
