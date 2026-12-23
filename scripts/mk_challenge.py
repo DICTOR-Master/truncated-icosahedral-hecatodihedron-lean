@@ -165,7 +165,8 @@ of §5 (a report of sources, not mathematics), and the descriptive remarks of §
 doi:10.5281/zenodo.23483485 (concept doi:10.5281/zenodo.23360857): Abstract, Sections 2, 3 and 4. The solid, its
 finding as a stage of the Spheres of Dharma, the Shields, the name and the DICTO Ogdoecontahedron and DICTO
 Hecatogdoecontahedron are DICTO's; the truncated icosahedron, the pentakis dodecahedron, the joined truncated
-icosahedron (rhombic enneacontahedron), the rectified truncated icosahedron and Conway's notation are classical, as the
+icosahedron (combinatorially the rhombic enneacontahedron; here 30 of its faces are rhombi and 60 are kites), the
+rectified truncated icosahedron and Conway's notation are classical, as the
 paper states. Every definition and statement is copied from the Lean sources by `scripts/mk_challenge.py` (namespaces
 renamed, coordinate lists re-wrapped); the comment before each group names its file. The Lean code was written with
 Claude (Anthropic).

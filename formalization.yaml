@@ -15,8 +15,7 @@ project:
     volume (189 sqrt 5 - 365)/4; its 90 rhombi and triangles touch TI's
     midsphere (at the centre of each rhombus and the midpoint of the base
     of each triangle) while the pentagons lie closer, so it has no
-    insphere (a centre at one distance r from a face plane and from its
-    opposite plane has r equal to that plane's distance from the centre:
+    insphere (a point at one distance r from a face plane and from its opposite plane has r equal to that plane's distance from the centre of H:
     3/2 for opposite triangle planes, about 1.4384 for opposite pentagon
     planes); the
     polar of TI in its midsphere, the canonical pentakis dodecahedron, is
@@ -82,7 +81,7 @@ sources:
       proved); §4's details of the compound (the Ogdoecontahedron's 90 sphere
       corners are the truncated icosahedron's edge midpoints; which
       corners lie outside the other solid) are proved in DICTO's Lean
-      entry for paper #34a, The DICTO Hecatogdoecontahedron, not here;
+      entry for paper #34a, The DICTO Hecatogdoecontahedron (PALOMAR-2026-12-22-000189), not here;
       'the Ogdoecontahedron is the pentakis dodecahedron with its 20
       three-fold corners cut off at the hexagon planes' (§4) and 'jtI is
       the hull of the truncated icosahedron and the whole pentakis
@@ -121,7 +120,7 @@ sources:
     type: "other"
     location: "as listed in the paper, Section 5, references 11-13 and 8"
     relationship: "background"
-    note: "Cited only. The joined truncated icosahedron, the compound and the rectified truncated icosahedron are known; the paper claims H (102 faces) and its name."
+    note: "Cited only; jtI as used here matches the rhombic enneacontahedron combinatorially (30 rhombi and 60 kites). The joined truncated icosahedron, the compound and the rectified truncated icosahedron are known; the paper claims H (102 faces) and its name."
     author_endorsement: "n/a"
 
 related_formalizations:
@@ -130,6 +129,14 @@ related_formalizations:
     note: >-
       DICTO's entry PALOMAR-2026-11-20-000003, the source of the DehnCanon
       library used here for the exact volume (volume_paper).
+  - id: "https://github.com/DICTOR-Master/hecatogdoecontahedron-lean"
+    relationship: "other"
+    note: >-
+      DICTO's entry PALOMAR-2026-12-22-000189 for paper #34a, The DICTO
+      Hecatogdoecontahedron: the same exact data for H, TI, jtI and the
+      rectified truncated icosahedron; it proves the details of the compound
+      that are not stated here (o_mid_real, rti_mid_real, o_corners,
+      h_not_in_o, o_not_in_int_h).
 
 status:
   scope: >-
@@ -160,7 +167,7 @@ status:
     polyhedra or Conway operators; the incidences are proved); §4's details of the compound (the Ogdoecontahedron's 90 sphere
     corners are the truncated icosahedron's edge midpoints; which
     corners lie outside the other solid) are proved in DICTO's Lean
-    entry for paper #34a, The DICTO Hecatogdoecontahedron, not here;
+    entry for paper #34a, The DICTO Hecatogdoecontahedron (PALOMAR-2026-12-22-000189), not here;
     'the Ogdoecontahedron is the pentakis dodecahedron with its 20
     three-fold corners cut off at the hexagon planes' (§4) and 'jtI is
     the hull of the truncated icosahedron and the whole pentakis
@@ -183,7 +190,7 @@ automation:
         and ran the Lake builds and the comparator against Mathlib
         v4.35.0-rc2 on a Linux compute machine.
       cost:
-        wall_time: "library stations and volume 10-11 December 2026; record 016 faces, edges and distances 20 December 2026; record 009 compound and the Shield apices, pentakis dodecahedron, plane identification, volume restatement, radii, apex dodecahedron, rhombus angles, k6tI incidences, Shield height and entry packaging 22 December 2026"
+        wall_time: "library stations and volume 10-11 December 2026; record 016 faces, edges and distances 20 December 2026; record 009 compound and the Shield apices, pentakis dodecahedron, plane identification, volume restatement, radii, apex dodecahedron, rhombus angles, k6tI incidences, Shield height and entry packaging 22 December 2026; face lists and incidences, plane match, edge coverage and touch points 23 December 2026"
         spend_usd: "subscription-based"
         hardware: "local Linux machine"
       prompting_notes: >-
@@ -227,7 +234,7 @@ fidelity:
     H is the named solid is shown by its faces, edges and angles, and its
     construction is stated through its corners (TI's 60 and the 20 apices,
     h_corners) and, in shield_construction, as TI with one apex beyond each
-    of its 20 hexagon planes, at the plane's pole. (3) "The canonical pentakis
+    of its 20 hexagon planes, at the plane's pole. The golden cycle's regular dodecahedron D' (dpP) is fixed exact data too; that the 20 apices form a regular dodecahedron is stated as: they are a scaled copy of dpP (apex_dp), lie at one distance from the centre (corner_radii), and their 30 nearest pairs are at one distance, three at each apex (apex_edges). (3) "The canonical pentakis
     dodecahedron" is the polar of TI in its midsphere (pk_polar); its
     five-fold and three-fold vertices are the corners on 5 and on 6 of its
     face planes (pkDeg). (4) "Touches the sphere" is stated as in
@@ -236,7 +243,7 @@ fidelity:
     the exact cos^2 of the angle between the two face normals (the dihedral
     angle is its supplement); the degree values are the paper's decimals.
     (6) Face shapes are checked on the listed corners of each face
-    (VolH.fL): fL_on shows they are all the corners on the plane and
+    (VolH.fL): fL_on shows they are all the corners on the plane (with face_shapes and rhombus_diags, by which no corner is listed twice) and
     fL_cyc that consecutive ones are joined by edges (boundary order). (7) Rhombus angles are given by exact cosines through the law
     of cosines; coplanarity of four points by the vanishing triple product
     (trip). (8) The Shield height is stated by moving the apices along
@@ -340,7 +347,7 @@ alignment:
       lean: "none"
       module: "none"
       status: "not formalized"
-      note: "The details of the compound are proved in DICTO's Lean entry for paper #34a, The DICTO Hecatogdoecontahedron, not here; the two constructions are not formalised (jtI is fixed exact data)."
+      note: "The details of the compound are proved in DICTO's Lean entry for paper #34a, The DICTO Hecatogdoecontahedron (PALOMAR-2026-12-22-000189), not here; the two constructions are not formalised (jtI is fixed exact data)."
 
 acknowledgements: >-
   Mathlib and the Lean FRO toolchain; the Palomar template. Wikipedia,

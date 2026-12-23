@@ -38,7 +38,8 @@ def sR : ZP := (610812, -363888)
 
 def nOn (i : Fin 102) : ℕ := ((List.finRange 80).filter fun j => decide (zvDot (hA i) (hP j) = hB i)).length
 
-/-- The listed corners of each face lie on its plane, and they are all the corners on it. -/
+/-- The listed corners of each face lie on its plane, and the list is as long as the number of corners on the plane; no
+corner is listed twice (`face_shapes`, `rhombus_diags`: no side or diagonal is zero), so they are all the corners on it. -/
 theorem fL_on : (∀ i, ∀ j ∈ VolH.fL i, zvDot (hA i) (hP j) = hB i) ∧ (∀ i, (VolH.fL i).length = nOn i) := by
   constructor <;> decide +kernel
 

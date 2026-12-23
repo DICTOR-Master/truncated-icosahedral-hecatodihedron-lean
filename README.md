@@ -46,7 +46,7 @@ plane of `H`, `TI`; `VolH.fL i` lists the corners of face `i` in cyclic order, `
 | `dihedral` | at every edge the face normals make an acute angle with cos² `(17 + 9φ)/36` (120 edges, dihedral ≈ 159.45°) or `(43 − φ)/45` (60 edges, ≈ 163.53°) |
 | `volume_paper` | the volume of `H` in the paper's units is `(189√5 − 365)/4` ≈ 14.4042 |
 | `face_dist` | the 90 faces with three or four corners are at distance `3/2`, the 12 pentagons at `√((43 − φ)/20)` ≈ 1.4384 |
-| `no_insphere` | no point is at one distance from all 102 face planes: for any centre `x` and radius `r`, a face plane and its opposite plane (central symmetry, `opp_ok`) give `r` = the plane's distance from the centre, so the opposite triangle planes 0, 32 force `r = 3/2` and the opposite pentagon planes 60, 101 force `r` ≈ 1.4384 |
+| `no_insphere` | no point is at one distance from all 102 face planes: for any centre `x` and radius `r`, a face plane and its opposite plane (central symmetry, `opp_ok`) give `r` = the plane's distance from the centre of `H`, so the opposite triangle planes 0, 32 force `r = 3/2` and the opposite pentagon planes 60, 101 force `r` ≈ 1.4384 |
 | `midsphere_touch` | each of the 90 faces with three or four corners: the pole `qc i` lies on `H`, on the plane and on the midsphere; every other point of the plane is outside the midsphere; the ball lies on `H`'s side |
 | `touch_mid` | for each triangle and each rhombus, the touch point `qc i` is the midpoint of the face's two corners of `TI`: the midpoint of the base (a boundary edge) of each of the 60 triangles, the centre of each rhombus |
 | `midsphere_cuts` | each pentagon plane has points of the open ball beyond it |
@@ -94,7 +94,7 @@ plane of `H`, `TI`; `VolH.fL i` lists the corners of face `i` in cyclic order, `
 Not formalised, with the reason: the stages of the Spheres of Dharma (§1) are another paper's construction (only its
 truncated icosahedron `TI` enters here); the catalogue search of §5 is a report of sources, not a mathematical statement;
 "combinatorially k6tI" is proved through the face incidences (`face_apices`, `pyramids`), since Mathlib has no
-combinatorial polyhedra or Conway operators to state an isomorphism; §4's details of the compound (the Ogdoecontahedron's 90 sphere corners are the truncated icosahedron's edge midpoints; which corners lie outside the other solid) are proved in DICTO's Lean entry for paper #34a, The DICTO Hecatogdoecontahedron, not here; 'the Ogdoecontahedron is the pentakis dodecahedron with its 20 three-fold corners cut off at the hexagon planes' (§4) and 'jtI is the hull of the truncated icosahedron and the whole pentakis dodecahedron' (§3) are not formalised (jtI is fixed exact data). Face shapes are checked on the listed corners of each face, which `fL_on` shows are all the corners on its plane and
+combinatorial polyhedra or Conway operators to state an isomorphism; §4's details of the compound (the Ogdoecontahedron's 90 sphere corners are the truncated icosahedron's edge midpoints; which corners lie outside the other solid) are proved in DICTO's Lean entry for paper #34a, The DICTO Hecatogdoecontahedron (PALOMAR-2026-12-22-000189), not here; 'the Ogdoecontahedron is the pentakis dodecahedron with its 20 three-fold corners cut off at the hexagon planes' (§4) and 'jtI is the hull of the truncated icosahedron and the whole pentakis dodecahedron' (§3) are not formalised (jtI is fixed exact data). Face shapes are checked on the listed corners of each face, which `fL_on` shows are all the corners on its plane and
 `fL_cyc` shows are in boundary order, and angles through exact cosines (law of cosines) rather than through a Mathlib
 angle. These limits are stated in
 `formalization.yaml` (`status`, `fidelity`) and in `CLAIMS.md`.
@@ -141,7 +141,7 @@ cuts off each five-fold pole.
 
 The DICTO Truncated-Icosahedral Hecatodihedron, its finding as a stage of the Spheres of Dharma, the Shields, the name,
 and the DICTO Ogdoecontahedron and DICTO Hecatogdoecontahedron are DICTO's. The truncated icosahedron, the pentakis
-dodecahedron and their compound, the joined truncated icosahedron (rhombic enneacontahedron), the rectified truncated
+dodecahedron and their compound, the joined truncated icosahedron (combinatorially the rhombic enneacontahedron; here 30 of its faces are rhombi and 60 are kites), the rectified truncated
 icosahedron (C. S. Kaplan) and Conway's notation are known (Wikipedia; MathWorld; D. McCooey; G. W. Hart), as the paper
 states. Mathlib and the Lean FRO toolchain.
 

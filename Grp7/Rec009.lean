@@ -134,7 +134,7 @@ theorem core_eq : faceSolid hA hB ∩ polO = cornerSolid rtiP := by
   · exact subset_inter (cornerSolid_subset_faceSolid (by decide +kernel))
       (cornerSolid_subset_faceSolid (by decide +kernel))
 
-/-- **The hull of `H` and `O` together is the joined truncated icosahedron `jtI`** (the rhombic enneacontahedron). -/
+/-- **The hull of `H` and `O` together is the joined truncated icosahedron `jtI`** (combinatorially the rhombic enneacontahedron). -/
 theorem hull_eq : cornerSolid (Fin.append hP qc) = cornerSolid jtiP :=
   cornerSolid_eq_of (by decide +kernel) jti_two (by decide +kernel)
 
