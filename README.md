@@ -113,6 +113,25 @@ tetrahedra (the Dehn library `DehnCanon/`, also the basis of DICTO's entry dehn-
 paper's units. `Grp7/Sphere.lean` holds the general lemmas: the polar of a hull of corners is the solid of the corners'
 planes; two plane lists cut the same solid when their planes match one to one up to positive factors; a plane with
 `b² = ρ |a|²` touches the sphere `|x|² = ρ` at its pole only. `Grp7/Rec009b.lean` applies them to `H` and `O`.
+
+**How the three solids of the compound are identified** (`Grp7/Rec009.lean`, `Grp7/Rec009b.lean`; all checks exact, by
+`decide +kernel`):
+- *The polar of `H` is `O`* (`polar_h`). By `polarIn_cornerSolid`, the polar of the hull of `H`'s 80 corners is the solid
+  of the 80 planes `hP k · x ≤ r2`. `polO_eq` shows that this solid is the hull of the 102 polar corners `qc` (the point
+  `r2 a / b` for each face plane `a · x ≤ b` of `H`). Every `qc i` satisfies all 80 planes (`cornerSolid_subset_faceSolid`).
+  Conversely, the certificate `o_i`, `o_k` shows that each of the 80 face planes of the Ogdoecontahedron scaled by
+  `6 − 3φ` is a positive multiple of one of the planes `hP k · x ≤ r2` (`inter_subset_of_cover`). So the polar lies in
+  that scaled Ogdoecontahedron, which is the hull of its corners (`o_two`), and these corners are all among `qc` (`qc_eq_o`).
+  `polar_o` is the reverse: the polar of `O` is the solid of the 102 planes `qc i · x ≤ r2`, and these match `H`'s 102 face
+  planes one to one up to positive factors (`faceSolid_eq_of_match`), so it is `H` (`h_two`).
+- *The core `H ∩ O` is `rTI`* (`core_eq`, `core_real`). Every corner of `rTI` satisfies the face planes of `H` and the
+  planes of `O`, so `rTI ⊆ H ∩ O`. Conversely, the certificate `cs`, `ci1`, `ci2`, `ck` shows that each of `rTI`'s 92 face
+  planes is a positive multiple of a face plane of `H` or a plane of `O` (`inter_subset_of_cover`). So `H ∩ O` lies in the
+  solid of `rTI`'s planes, which is `rTI` (`rti_two`).
+- *The hull of `H ∪ O` is `jtI`* (`hull_eq`, `hull_real`). `cornerSolid_eq_of` takes two checks: the 182 corners of `H` and `O`
+  together satisfy all 90 face planes of `jtI`, and every one of `jtI`'s 92 corners is among them. With `jti_two`
+  (`jtI` is the solid of its planes), the hull of the combined corners is `jtI`. `hull_real` identifies the hull of
+  `H ∪ O` with the hull of the combined corners.
 `Grp7/Rec016b.lean` proves the pentakis dodecahedron results: the 32 poles satisfy `b · p = r2 · a` exactly; their hull
 is the solid of the 60 planes `tiP j · x ≤ r2` (`pk_two`), which is the polar of `TI`: every pole satisfies every plane,
 which puts the hull in the solid, and the reverse inclusion is the face-fan argument of `DictoNesting/HullFan.lean`
